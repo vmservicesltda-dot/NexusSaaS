@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusFlow - Automação Inteligente para Empresas</title>
+    <style>
+        :root {
+            --azul-principal: #1a365d;
+            --azul-secundario: #2d5aa0;
+            --azul-claro: #e8f2ff;
+            --cinza-escuro: #2d3748;
+            --cinza-medio: #4a5568;
+            --cinza-claro: #f7fafc;
+            --branco: #ffffff;
+            --gradiente: linear-gradient(135deg, #1a365d 0%, #2d5aa0 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            color: var(--cinza-escuro);
+            line-height: 1.6;
+        }
+        
+        /* HEADER */
+        .header {
+            background: var(--branco);
+            box-shadow: 0 2px 10px rgba(26, 54, 93, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--azul-principal);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-icon {
+            background: var(--gradiente);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--cinza-escuro);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--azul-secundario);
+        }
+        
+        .cta-button {
+            background: var(--gradiente);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            background: var(--cinza-claro);
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--azul-principal);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--cinza-medio);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-image {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 10px 30px rgba(26, 54, 93, 0.15);
+            border: 1px solid var(--azul-claro);
+        }
+        
+        .dashboard-preview {
+            width: 100%;
+            border-radius: 8px;
+        }
+        
+        /* FEATURES */
+        .features {
+            padding: 5rem 2rem;
+            background: var(--branco);
+        }
+        
+        .section-title {
+            text-align: center;
+            color: var(--azul-principal);
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: var(--branco);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--azul-claro);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(26, 54, 93, 0.1);
+        }
+        
+        .feature-icon {
+            background: var(--azul-claro);
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--azul-secundario);
+            font-size: 1.5rem;
+        }
+        
+        /* STORYTELLING */
+        .storytelling {
+            background: var(--cinza-claro);
+            padding: 5rem 2rem;
+        }
+        
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .story-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: var(--branco);
+            border-radius: 10px;
+            border-left: 4px solid var(--azul-secundario);
+        }
+        
+        /* OFFER */
+        .offer {
+            background: var(--gradiente);
+            padding: 5rem 2rem;
+            color: white;
+            text-align: center;
+        }
+        
+        .offer-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+        
+        /* SCARCITY */
+        .scarcity {
+            background: var(--branco);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .timer {
+            font-size: 2.5rem;
+            color: var(--azul-secundario);
+            font-weight: 700;
+            margin: 2rem 0;
+            font-family: monospace;
+        }
+        
+        .counter-box {
+            display: inline-flex;
+            gap: 1rem;
+        }
+        
+        .counter-item {
+            background: var(--azul-claro);
+            padding: 1rem;
+            border-radius: 8px;
+            min-width: 80px;
+        }
+        
+        /* FOOTER */
+        .footer {
+            background: var(--azul-principal);
+            color: white;
+            padding: 3rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">NF</div>
+                NexusFlow
+            </div>
+            <nav class="nav-links">
+                <a href="#features">Recursos</a>
+                <a href="#story">História</a>
+                <a href="#pricing">Preços</a>
+                <a href="#faq">FAQ</a>
+                <a href="#" class="cta-button">Teste Grátis</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Automação Inteligente que Transforma Empresas</h1>
+            <p class="hero-subtitle">
+                NexusFlow automatiza processos críticos, reduz custos operacionais em 47% e libera sua equipe para o que realmente importa: inovar e crescer.
+            </p>
+            <a href="#pricing" class="cta-button" style="margin-right: 1rem;">
+                Começar Agora
+            </a>
+            <a href="#features" style="color: var(--azul-secundario); text-decoration: none; font-weight: 600;">
+                Ver Demonstração →
+            </a>
+            <div class="hero-image">
+                <div style="background: #f0f4f8; height: 400px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--cinza-medio);">
+                    [Dashboard Interativo NexusFlow]
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="features">
+        <h2 class="section-title">Recursos Poderosos</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 style="color: var(--azul-principal); margin-bottom: 1rem;">Automação em Tempo Real</h3>
+                <p style="color: var(--cinza-medio);">Execute workflows complexos automaticamente, com triggers inteligentes que aprendem com seus padrões.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3 style="color: var(--azul-principal); margin-bottom: 1rem;">AI Assistente</h3>
+                <p style="color: var(--cinza-medio);">Nosso AI analisa processos e sugere otimizações, identificando gargalos invisíveis ao olho humano.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 style="color: var(--azul-principal); margin-bottom: 1rem;">Analytics Avançado</h3>
+                <p style="color: var(--cinza-medio);">Dashboards em tempo real com métricas de eficiência, ROI e identificação de oportunidades.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORYTELLING -->
+    <section id="story" class="storytelling">
+        <h2 class="section-title">Nossa História</h2>
+        <div class="story-content">
+            <div class="story-section">
+                <h3 style="color: var(--azul-principal); margin-bottom: 1rem;">O Problema que Vivemos</h3>
+                <p>Em 2021, nossa equipe trabalhava em uma startup que gastava 60 horas semanais apenas com processos manuais: aprovações de despesas, onboarding de clientes, relatórios mensais... Era exaustivo e caro.</p>
+            </div>
+            
+            <div class="story-section">
+                <h3 style="color: var(--azul-principal); margin-bottom: 1rem;">A Descoberta</h3>
+                <p>Percebemos que 80% das tarefas repetitivas poderiam ser automatizadas. Construímos uma solução interna que reduziu nosso tempo operacional em 70%. Nascia o conceito NexusFlow.</p>
+            </div>
+            
+            <div class="story-section">
+                <h3 style="color: var(--azul-principal); margin-bottom: 1rem;">O Impacto</h3>
+                <p>Hoje, mais de 500 empresas usam NexusFlow. A média é impressionante: 47% de redução em custos operacionais, 65% menos erros humanos, e equipes 3x mais produtivas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFER -->
+    <section id="pricing" class="offer">
+        <div class="offer-container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Oferta Especial de Lançamento</h2>
+            <p style="opacity: 0.9; margin-bottom: 2rem;">Preços congelados para os primeiros 100 clientes</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Start</h3>
+                    <div class="price">R$297/mês</div>
+                    <ul style="list-style: none; text-align: left; margin: 1.5rem 0;">
+                        <li style="margin-bottom: 0.5rem;">✓ Até 10 usuários</li>
+                        <li style="margin-bottom: 0.5rem;">✓ 5 fluxos automatizados</li>
+                        <li style="margin-bottom: 0.5rem;">✓ Suporte por email</li>
+                    </ul>
+                    <a href="#" class="cta-button" style="display: block; background: white; color: var(--azul-principal);">Escolher Plano</a>
+                </div>
+                
+                <div class="pricing-card" style="border: 2px solid white;">
+                    <div style="background: white; color: var(--azul-principal); padding: 0.5rem; border-radius: 20px; display: inline-block; margin-bottom: 1rem; font-weight: 600;">
+                        MAIS POPULAR
+                    </div>
+                    <h3>Pro</h3>
+                    <div class="price">R$497/mês</div>
+                    <ul style="list-style: none; text-align: left; margin: 1.5rem 0;">
+                        <li style="margin-bottom: 0.5rem;">✓ Até 50 usuários</li>
+                        <li style="margin-bottom: 0.5rem;">✓ Fluxos ilimitados</li>
+                        <li style="margin-bottom: 0.5rem;">✓ AI Assistente incluído</li>
+                        <li style="margin-bottom: 0.5rem;">✓ Suporte prioritário</li>
+                    </ul>
+                    <a href="#" class="cta-button" style="display: block;">Escolher Plano</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">Sob Consulta</div>
+                    <ul style="list-style: none; text-align: left; margin: 1.5rem 0;">
+                        <li style="margin-bottom: 0.5rem;">✓ Usuários ilimitados</li>
+                        <li style="margin-bottom: 0.5rem;">✓ API completa</li>
+                        <li style="margin-bottom: 0.5rem;">✓ Consultoria dedicada</li>
+                        <li style="margin-bottom: 0.5rem;">✓ SLA 99.9%</li>
+                    </ul>
+                    <a href="#" class="cta-button" style="display: block; background: white; color: var(--azul-principal);">Falar com Vendas</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCARCITY -->
+    <section class="scarcity">
+        <h2 style="color: var(--azul-principal); font-size: 2rem; margin-bottom: 1rem;">
+            ⚠️ Oferta com Prazo Limitado
+        </h2>
+        <p style="color: var(--cinza-medio); max-width: 600px; margin: 0 auto 2rem;">
+            Os primeiros 100 clientes garantem o preço congelado POR 2 ANOS, 
+            mais 3 meses gratuitos e implementação assistida.
+        </p>
+        
+        <div class="timer">
+            <div class="counter-box">
+                <div class="counter-item">
+                    <div id="days">14</div>
+                    <div style="font-size: 0.8rem; color: var(--cinza-medio);">DIAS</div>
+                </div>
+                <div class="counter-item">
+                    <div id="hours">23</div>
+                    <div style="font-size: 0.8rem; color: var(--cinza-medio);">HORAS</div>
+                </div>
+                <div class="counter-item">
+                    <div id="minutes">45</div>
+                    <div style="font-size: 0.8rem; color: var(--cinza-medio);">MIN</div>
+                </div>
+                <div class="counter-item">
+                    <div id="seconds">30</div>
+                    <div style="font-size: 0.8rem; color: var(--cinza-medio);">SEG</div>
+                </div>
+            </div>
+        </div>
+        
+        <p style="color: var(--azul-secundario); font-weight: 600; margin-top: 2rem;">
+            Vagas restantes: <span id="spots-left">27</span> de 100
+        </p>
+        <div style="background: var(--azul-claro); height: 10px; width: 300px; border-radius: 5px; margin: 1rem auto;">
+            <div style="background: var(--azul-secundario); height: 100%; width: 73%; border-radius: 5px;"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <div class="logo" style="color: white; margin-bottom: 1rem;">NexusFlow</div>
+                <p style="opacity: 0.8;">Transformando operações empresariais com automação inteligente desde 2022.</p>
+            </div>
+            
+            <div>
+                <h3 style="margin-bottom: 1rem;">Contato</h3>
+                <p style="opacity: 0.8;">contato@nexusflow.com</p>
+                <p style="opacity: 0.8;">+55 (11) 99999-9999</p>
+            </div>
+            
+            <div>
+                <h3 style="margin-bottom: 1rem;">Legal</h3>
+                <p style="opacity: 0.8;">Termos de Serviço</p>
+                <p style="opacity: 0.8;">Política de Privacidade</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); opacity: 0.7;">
+            © 2024 NexusFlow. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // Timer de escassez
+        function updateTimer() {
+            const now = new Date();
+            const endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 14);
+            
+            const diff = endDate - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Atualizar vagas restantes aleatoriamente (simulação)
+        function updateSpots() {
+            const spotsLeft = Math.max(0, Math.floor(Math.random() * 100));
+            document.getElementById('spots-left').textContent = spotsLeft;
+        }
+        
+        updateTimer();
+        updateSpots();
+        setInterval(updateTimer, 1000);
+        setInterval(updateSpots, 30000); // Atualiza a cada 30 segundos
+    </script>
+</body>
+</html>
